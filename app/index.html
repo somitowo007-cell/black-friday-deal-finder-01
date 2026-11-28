@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doorbuster — Black Friday Deal Finder 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>Doorbuster<span class="dot">.</span></h1>
+      <p class="tagline">Real Black Friday &amp; Cyber Monday deals, found and price-checked by an AI agent.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main id="app">
+  <section class="toolbar" aria-label="Search and filters">
+    <label class="search">
+      <span class="visually-hidden">Search deals</span>
+      <input id="search" type="search" placeholder="Search products, stores, categories…" autocomplete="off">
+    </label>
+    <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+    <div class="chips" id="store-chips" role="group" aria-label="Filter by store"></div>
+    <div class="toolbar-row">
+      <label>Min. discount
+        <select id="min-discount">
+          <option value="0">Any</option>
+          <option value="25">25%+</option>
+          <option value="40">40%+</option>
+          <option value="50">50%+</option>
+          <option value="60">60%+</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sort">
+          <option value="discount">Biggest discount</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="saving">Biggest saving ($)</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+      <span class="result-count" id="result-count"></span>
+    </div>
+  </section>
+
+  <section id="deal-grid" class="grid" aria-live="polite"></section>
+  <section id="deal-detail" class="detail" hidden></section>
+
+  <footer class="method">
+    <h2>How these deals were checked</h2>
+    <p>Every price below was read on <strong id="checked-at"></strong> from the deals source named on its card, which read the price at the store. Sale prices are compared with the usual price the store or source lists. The signal on each card grades the cut: <strong>New low</strong> (50%+ off), <strong>Strong price</strong> (30–49%), <strong>Fair cut</strong> (15–29%) and <strong>Routine sale</strong> (under 15%) — with the evidence spelled out on the deal's own page. Prices move during Black Friday weekend; the store link on each card lands on the live listing.</p>
+  </footer>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
